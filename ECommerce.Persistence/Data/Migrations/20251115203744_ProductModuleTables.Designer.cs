@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ECommerce.Persistence.Data.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20251115153948_ProductModuleTables")]
+    [Migration("20251115203744_ProductModuleTables")]
     partial class ProductModuleTables
     {
         /// <inheritdoc />
@@ -80,7 +80,7 @@ namespace ECommerce.Persistence.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Brands");
+                    b.ToTable("ProductBrands");
                 });
 
             modelBuilder.Entity("E_Commerce.Domain.Entities.ProductModule.ProductType", b =>

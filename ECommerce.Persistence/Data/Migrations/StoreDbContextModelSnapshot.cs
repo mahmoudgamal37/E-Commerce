@@ -77,7 +77,7 @@ namespace ECommerce.Persistence.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Brands");
+                    b.ToTable("ProductBrands");
                 });
 
             modelBuilder.Entity("E_Commerce.Domain.Entities.ProductModule.ProductType", b =>
