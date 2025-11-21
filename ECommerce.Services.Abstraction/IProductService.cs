@@ -1,10 +1,11 @@
-﻿using ECommerce.Shared.DTOs.ProductDTOs;
+﻿using ECommerce.Shared;
+using ECommerce.Shared.DTOs.ProductDTOs;
 
 namespace ECommerce.Services.Abstraction
 {
     public interface IProductService
     {
-        Task<IEnumerable<ProductDTO>> GetAllProductAsync();
+        Task<PaginatedResult<ProductDTO>> GetAllProductsAsync(ProductQueryParams queryParams);
 
         Task<ProductDTO> GetProductByIdAsync(int id);
 

@@ -15,6 +15,17 @@ namespace ECommerce.Persistence.Repositories
         public async Task AddAsync(TEntity entity)
             =>await _dbContext.Set<TEntity>().AddAsync(entity);
 
+        public async Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            var Query = SpecificationsEvaluator.CreateQuery(_dbContext.Set<TEntity>(), specifications);
+            return await Query.ToListAsync();
+        }
+
+        public async Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            var Query = SpecificationsEvaluator.CreateQuery(_dbContext.Set<TEntity>(), specifications);
+            return await Query.FirstOrDefaultAsync();
+        }
         public async Task<IEnumerable<TEntity>> GetAllAsync()
         =>await _dbContext.Set<TEntity>().ToListAsync();
 
@@ -26,5 +37,10 @@ namespace ECommerce.Persistence.Repositories
 
         public void Update(TEntity entity)
         => _dbContext.Set<TEntity>().Update(entity);
+
+        public async Task<int> CountAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await SpecificationsEvaluator.CreateQuery(_dbContext.Set<TEntity>(), specifications).CountAsync();
+        }
     }
 }
