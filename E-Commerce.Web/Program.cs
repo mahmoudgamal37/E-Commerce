@@ -1,14 +1,15 @@
+using AutoMapper;
 using E_Commerce.Domain.Contracts; 
+using E_Commerce.Web.Extensions;
 using ECommerce.Persistence.Data.DataSeed;
 using ECommerce.Persistence.Data.DbContexts;
-using Microsoft.EntityFrameworkCore;
-using E_Commerce.Web.Extensions;
-using System.Threading.Tasks;
 using ECommerce.Persistence.Repositories;
-using ECommerce.Services.Abstraction;
 using ECommerce.Services;
-using AutoMapper;
+using ECommerce.Services.Abstraction;
 using ECommerce.Services.MappingProfiles;
+using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
+using System.Threading.Tasks;
 
 namespace E_Commerce.Web
 {
@@ -37,9 +38,13 @@ namespace E_Commerce.Web
             //builder.Services.AddTransient<ProductPictureUrlResolver>();
             //builder.Services.AddAutoMapper(X=>X.LicenseKey="",typeof(ServiceAssemplyRefernce).Assembly);
             builder.Services.AddAutoMapper(typeof(ServiceAssemplyRefernce).Assembly);
+            builder.Services.AddSingleton<IConnectionMultiplexer>(SP =>
+            {
+                return ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("RedisConnection")!);
+            });
 
-
-
+            builder.Services.AddScoped<IBasketRepository, BasketRepository>();
+            builder.Services.AddScoped<IBasketService, BasketService>();
             #endregion
 
             var app = builder.Build();
